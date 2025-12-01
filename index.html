@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tuck</title>
+        <meta charset="utf-8"/>
+        <meta name="description" content="This site is dedicated to my cat Tuck."/>
+        <link href="styles.css" rel="stylesheet" type="text/css">
+    </head>
+
+    <body>
+        <div class="pagebox">
+            <header>
+                <h1>Tuck</h1>
+            </header>
+
+            <nav>
+                <div class="topnav">
+                    <a class="current" href="index.html">Home</a>
+                    <a href="#">Content</a>
+                    <a href="#">About Us</a>
+                </div>    
+            </nav>
+
+            <article>
+                <section>
+                    <h2>Baby Tuck</h2>
+                    <img class="babytuck" src="photos/tuck1.jpg" alt="Picture of Tuck with baby Cheeto">
+                    <p>This is a picture of Tuck right after I found him. Sage, our family Lab, had just had her first litter of puppies and I had one of them in on my bed so tuck decided to come snuggle with her so she'd stay warm.</p>
+                    <hr/>
+                </section>
+            </article>
+
+            <section>
+                <h2>Sleepy Tuck</h2>
+                <img class="sleepytuck" src="photos/tuck2.jpg" alt="Picture of Tuck yawning.">
+                <p>Here is a picture of Tuck yawning after taking a long nap.</p>
+                <hr/>
+            </section>
+
+            <section>
+                <h2>Sound</h2>
+                <audio controls>
+                    <source src="audio/sound1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <p>Long Night can be downloaded for free at bensound.com</p>
+                <hr/>
+            </section>
+
+            <section id="slideshow">
+                <h2>Slideshow</h2>
+                <div class="slideshow-container">
+                
+                <div class="mySlides fade">
+                    <div class="numbertext">1/3</div>
+                    <img src="photos/1.jpg" style="width:100%">
+                    <div class="text">Tuck</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <div class="numbertext">2/3</div>
+                    <img src="photos/2.jpg" style="width:100%">
+                    <div class="text">Tuck</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <div class="numbertext">3/3</div>
+                    <img src="photos/3.jpg" style="width:100%">
+                    <div class="text">Tuck</div>
+                </div>
+                
+                <a class="prev" onclick="plusSlides(-1)"></a>
+                <a class="prev" onclick="plusSlides(1)"></a>
+                
+                </div>
+                <br>
+
+                <div>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+
+
+                </div>
+                <hr/>
+            </section>
+
+            <section style="text-align: center">
+                <h2>Video</h2>
+                <div class="video_container">
+                    <iframe src="photos/tuckvideo.MP4" width="700" height="400"></iframe>
+                </div>
+                <hr/>
+            </section>
+
+            <footer>
+                <p style="text-align: center">Page created by Kaileigh Barger © 2025</p>
+            </footer>
+        </div>
+
+        <script>
+            let slideIndex = 1;
+            showSlides(slideIndex);
+
+            function plusSlides(n){
+                showSlides(slideIndex +=n)
+            }
+
+            function currentSlide(n){
+                showSlides(slideIndex = n);
+            }
+
+            function showSlides(n) {
+                let i;
+                let slides = document.getElementsByClassName("mySlides");
+                let dots = document.getElementsByClassName("dot");
+                if (n > slides.length) {slideIndex=1}
+                if (n < 1) {slideIndex = slides.length}
+                for (i=0; i < slides.length; i++) {
+                    slides[i].style.display = "none";
+                }
+                for (i = 0;i < dots.length; i++) {
+                    dots[i].className = dots[i].className.replace("active,");
+                }
+                slides[slideIndex-1].style.display="block";
+                dots[slideIndex - 1].className += " active";
+            }
+        </script>
+    </body>
+</html>    
